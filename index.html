@@ -217,10 +217,10 @@ fetch(LEAD.endpoint,{method:"POST",mode:"no-cors",body:d}).then(function(){f.res
 var CAL="https://calendly.com/myrifitness/clientcoachingconsultation",CALQ="&hide_gdpr_banner=1&primary_color=46B8B0&text_color=202124&background_color=F7F1EA";
 function calUrl(n,e){return CAL+"?name="+encodeURIComponent(n||"")+"&email="+encodeURIComponent(e||"")+CALQ}
 function setBook(n,e){var b=document.getElementById("book");b.href=calUrl(n,e);if(!window.__calLoaded){window.__calLoaded=1;var l=document.createElement("link");l.rel="stylesheet";l.href="https://assets.calendly.com/assets/external/widget.css";document.head.appendChild(l);var sc=document.createElement("script");sc.src="https://assets.calendly.com/assets/external/widget.js";sc.async=true;document.head.appendChild(sc)}}
-function showGuides(){document.getElementById("thx").classList.remove("show");document.getElementById("guides").classList.add("show")}
+function showGuides(){try{if(window.Calendly&&Calendly.closePopupWidget)Calendly.closePopupWidget()}catch(x){}var o=document.querySelector(".calendly-overlay");if(o&&o.parentNode)o.parentNode.removeChild(o);document.body.style.overflow="";document.getElementById("thx").classList.remove("show");document.getElementById("guides").classList.add("show")}
 document.getElementById("book").addEventListener("click",function(e){if(window.Calendly&&Calendly.initPopupWidget){e.preventDefault();Calendly.initPopupWidget({url:this.href})}else{setTimeout(showGuides,1500)}});
 document.querySelector("#thx a.wbtn").addEventListener("click",function(){setTimeout(showGuides,1500)});
-window.addEventListener("message",function(e){if(e.origin==="https://calendly.com"&&e.data&&e.data.event==="calendly.event_scheduled"){if(window.fbq)fbq("track","Schedule");showGuides()}});
+window.addEventListener("message",function(e){if(e.origin==="https://calendly.com"&&e.data&&e.data.event==="calendly.event_scheduled"){if(window.fbq)fbq("track","Schedule");setTimeout(showGuides,2500)}});
 ["gx","gok"].forEach(function(i){document.getElementById(i).addEventListener("click",function(){document.getElementById("guides").classList.remove("show")})});
 var thx=document.getElementById("thx");["thxx","thxok"].forEach(function(i){document.getElementById(i).addEventListener("click",function(){thx.classList.remove("show")})});thx.addEventListener("click",function(e){if(e.target===thx)thx.classList.remove("show")});
 var EMAIL=/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/;
